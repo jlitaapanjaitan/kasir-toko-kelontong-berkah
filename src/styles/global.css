@@ -1635,6 +1635,18 @@ body {
 /* =========================
  * Halaman Riwayat (/riwayat)
  * ========================= */
+.history-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.history-header-actions .btn {
+  flex: 1 1 148px;
+  min-width: 0;
+}
+
 .history-row-clickable {
   cursor: pointer;
   transition: background-color 140ms ease;
@@ -1876,6 +1888,17 @@ body {
   .page-header-cta {
     width: auto;
     flex-shrink: 0;
+  }
+
+  .history-header-actions {
+    width: auto;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .history-header-actions .btn {
+    flex: 0 0 auto;
+    width: auto;
   }
 
   .products-toolbar {

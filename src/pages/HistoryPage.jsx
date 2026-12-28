@@ -1,10 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { formatRupiah, formatWibDateTime } from '../lib/format.js';
+import {
+  buildTransactionsCsv,
+  getWibDateStamp,
+  triggerCsvDownload,
+} from '../lib/csv.js';
 import Modal from '../components/Modal.jsx';
 import {
   AlertIcon,
+  CheckCircleIcon,
+  DownloadIcon,
   HistoryIcon,
+  InfoIcon,
   RefreshIcon,
 } from '../components/Icons.jsx';
 
@@ -20,9 +29,17 @@ function getFriendlyError(error, fallback) {
 }
 
 export default function HistoryPage() {
+  const { profile } = useAuth();
+  const isAdmin = profile?.role === 'admin';
+
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
+
+  // State ekspor CSV (khusus Admin)
+  const [exporting, setExporting] = useState(false);
+  const [exportNotice, setExportNotice] = useState(null); // { type: 'success' | 'info' | 'error', message: string }
+  const exportingRef = useRef(false);
 
   // State modal detail transaksi
   const [selectedTx, setSelectedTx] = useState(null);
@@ -90,6 +107,94 @@ export default function HistoryPage() {
     setDetailLoading(false);
   }, []);
 
+  async function handleExportCsv() {
+    if (!isAdmin || exportingRef.current) return;
+
+    if (!supabase) {
+      setExportNotice({
+        type: 'error',
+        message: 'Gagal mengekspor CSV: konfigurasi Supabase belum tersedia.',
+      });
+      return;
+    }
+
+    exportingRef.current = true;
+    setExporting(true);
+    setExportNotice(null);
+
+    try {
+      const { data: txRows, error: txError } = await supabase
+        .from('transactions')
+        .select(
+          'id, nomor_transaksi, total_harga, uang_diterima, kembalian, created_at'
+        )
+        .order('created_at', { ascending: false });
+
+      if (txError) {
+        setExportNotice({
+          type: 'error',
+          message: getFriendlyError(
+            txError,
+            'Gagal mengekspor CSV. Tidak dapat membaca daftar transaksi.'
+          ),
+        });
+        return;
+      }
+
+      if (!txRows || txRows.length === 0) {
+        setExportNotice({
+          type: 'info',
+          message: 'Belum ada transaksi untuk diekspor.',
+        });
+        return;
+      }
+
+      const txIds = txRows.map((tx) => tx.id);
+      const { data: itemRows, error: itemError } = await supabase
+        .from('transaction_items')
+        .select(
+          'id, transaction_id, nama_produk_snapshot, satuan_snapshot, harga_jual_snapshot, qty, subtotal'
+        )
+        .in('transaction_id', txIds)
+        .order('id', { ascending: true });
+
+      if (itemError) {
+        setExportNotice({
+          type: 'error',
+          message: getFriendlyError(
+            itemError,
+            'Gagal mengekspor CSV. Tidak dapat membaca rincian item transaksi.'
+          ),
+        });
+        return;
+      }
+
+      const { csv, rowCount } = buildTransactionsCsv(txRows, itemRows ?? []);
+      if (rowCount === 0) {
+        setExportNotice({
+          type: 'info',
+          message: 'Belum ada item transaksi untuk diekspor.',
+        });
+        return;
+      }
+
+      const filename = `transaksi-tkb-${getWibDateStamp()}.csv`;
+      triggerCsvDownload(csv, filename);
+      setExportNotice({
+        type: 'success',
+        message: `Unduhan CSV dimulai: ${filename} (${rowCount} baris item).`,
+      });
+    } catch {
+      setExportNotice({
+        type: 'error',
+        message: 'Gagal mengekspor CSV. Terjadi kendala di browser, silakan coba lagi.',
+      });
+    } finally {
+      exportingRef.current = false;
+      setExporting(false);
+    }
+  }
+
   function openDetail(tx) {
     setSelectedTx(tx);
     fetchDetailItems(tx.id);
@@ -115,17 +220,55 @@ export default function HistoryPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="btn btn-secondary btn-compact page-header-cta"
-          onClick={fetchTransactions}
-          disabled={loading}
-          aria-label="Muat ulang riwayat transaksi"
-        >
-          <RefreshIcon size={16} />
-          <span>Muat ulang</span>
-        </button>
+        <div className="history-header-actions">
+          {isAdmin && (
+            <button
+              type="button"
+              className="btn btn-primary btn-compact"
+              onClick={handleExportCsv}
+              disabled={loading || exporting}
+              aria-label="Unduh riwayat transaksi dalam format CSV"
+            >
+              <DownloadIcon size={16} />
+              <span>{exporting ? 'Menyiapkan…' : 'Unduh CSV'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-secondary btn-compact"
+            onClick={fetchTransactions}
+            disabled={loading || exporting}
+            aria-label="Muat ulang riwayat transaksi"
+          >
+            <RefreshIcon size={16} />
+            <span>Muat ulang</span>
+          </button>
+        </div>
       </header>
+
+      {isAdmin && exportNotice && (
+        <div
+          className={`alert ${
+            exportNotice.type === 'success'
+              ? 'alert-success'
+              : exportNotice.type === 'error'
+              ? 'alert-error'
+              : 'alert-info'
+          } page-notice`}
+          role={exportNotice.type === 'error' ? 'alert' : 'status'}
+        >
+          <span className="alert-icon">
+            {exportNotice.type === 'success' ? (
+              <CheckCircleIcon size={18} />
+            ) : exportNotice.type === 'error' ? (
+              <AlertIcon size={18} />
+            ) : (
+              <InfoIcon size={18} />
+            )}
+          </span>
+          <span>{exportNotice.message}</span>
+        </div>
+      )}
 
       {/* State: Loading */}
       {loading && (
