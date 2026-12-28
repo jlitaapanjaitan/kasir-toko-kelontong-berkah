@@ -3,13 +3,13 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import AppShell from './components/AppShell.jsx';
 import { RequireAdmin, RequireAuth } from './components/RouteGuards.jsx';
 import {
-  BoxIcon,
   HistoryIcon,
   RegisterIcon,
   ReportIcon,
 } from './components/Icons.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import ProductsPage from './pages/ProductsPage.jsx';
 
 export default function App() {
   return (
@@ -49,11 +49,7 @@ export default function App() {
             path="/produk"
             element={
               <RequireAdmin title="Produk & Stok">
-                <PlaceholderPage
-                  title="Produk & Stok"
-                  description="Kelola daftar produk, harga jual rupiah bulat, stok langsung, dan status aktif atau nonaktif."
-                  icon={BoxIcon}
-                />
+                <ProductsPage />
               </RequireAdmin>
             }
           />

@@ -135,3 +135,57 @@ export function ArrowRightIcon({ size = 18 }) {
     </svg>
   );
 }
+
+export function PlusIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+export function EditIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <path d="M4 20h4l10.5-10.5a2.12 2.12 0 0 0-3-3L5 17v3Z" />
+      <path d="M13.5 6.5l4 4" />
+    </svg>
+  );
+}
+
+export function BanIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M6.5 6.5l11 11" />
+    </svg>
+  );
+}
+
+export function CheckCircleIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ size = 20 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <path d="M6 6l12 12" />
+      <path d="M18 6L6 18" />
+    </svg>
+  );
+}
+
+export function RefreshIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+      <path d="M20 4v4h-4" />
+    </svg>
+  );
+}
