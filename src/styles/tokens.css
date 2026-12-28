@@ -1,0 +1,70 @@
+/*
+ * Token visual Toko Kelontong Berkah
+ * Diadaptasi dari ledgerline (Light Mode default, 2 warna inti).
+ */
+:root {
+  /* Warna inti & permukaan */
+  --bg-canvas: #ffffff;
+  --bg-surface: #f6f9fc;
+  --bg-hover: #eef2ff;
+  --bg-pill: #b9b9f9;
+
+  /* Tinta & teks (WCAG AA) */
+  --text-primary: #0d253d;       /* 15.57:1 di #ffffff */
+  --text-secondary: #273951;     /* 11.73:1 di #ffffff */
+  --text-muted-white: #64748d;   /* 4.75:1 di #ffffff saja */
+  --text-muted-surface: #61718a; /* 4.69:1 di #f6f9fc — wajib di permukaan lembut */
+  --text-on-accent: #ffffff;
+  --text-pill: #2e2b8c;
+
+  /* Aksen Indigo */
+  --accent: #533afd;             /* 6.19:1 di #ffffff */
+  --accent-hover: #4434d4;
+  --accent-press: #2e2b8c;
+
+  /* Garis & border */
+  --divider: #e3e8ee;            /* Dekoratif saja, bukan border kontrol */
+  --border-control: #6e869f;     /* Non-teks AA >= 3:1 */
+  --border-control-hover: #4c647d;
+  --border-control-focus: #533afd;
+  --focus-ring: #0d253d;
+
+  /* Status semantik (terbatas) */
+  --status-success-fg: #0a6646;
+  --status-success-bg: #edfaf4;
+  --status-error-fg: #b51447;
+  --status-error-bg: #fdf2f5;
+  --status-error-border: #cf1953;
+  --status-warning-fg: #85551a;
+  --status-warning-bg: #fdf6ec;
+
+  /* Tipografi */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radius */
+  --radius-input: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-sheet: 16px;
+  --radius-pill: 9999px;
+
+  /* Spasi */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Ukuran layout & sentuh */
+  --tap-min: 44px;
+  --header-height: 60px;
+  --bottom-nav-height: 68px;
+  --container-max: 1120px;
+
+  /* Elevasi lembut tanpa glow */
+  --shadow-card: 0 1px 2px rgba(13, 37, 61, 0.05), 0 4px 12px rgba(13, 37, 61, 0.04);
+}
