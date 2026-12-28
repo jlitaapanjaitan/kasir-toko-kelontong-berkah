@@ -4,12 +4,12 @@ import AppShell from './components/AppShell.jsx';
 import { RequireAdmin, RequireAuth } from './components/RouteGuards.jsx';
 import {
   HistoryIcon,
-  RegisterIcon,
   ReportIcon,
 } from './components/Icons.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
+import CashierPage from './pages/CashierPage.jsx';
 
 export default function App() {
   return (
@@ -25,16 +25,7 @@ export default function App() {
             </RequireAuth>
           }
         >
-          <Route
-            path="/kasir"
-            element={
-              <PlaceholderPage
-                title="Kasir"
-                description="Tempat memilih produk aktif, mengelola keranjang, dan memproses pembayaran tunai."
-                icon={RegisterIcon}
-              />
-            }
-          />
+          <Route path="/kasir" element={<CashierPage />} />
           <Route
             path="/riwayat"
             element={

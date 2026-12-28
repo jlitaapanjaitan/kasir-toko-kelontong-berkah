@@ -189,3 +189,42 @@ export function RefreshIcon({ size = 18 }) {
     </svg>
   );
 }
+
+export function SearchIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4.5 4.5" />
+    </svg>
+  );
+}
+
+export function MinusIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+export function TrashIcon({ size = 18 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <path d="M4 7h16" />
+      <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+      <path d="M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12" />
+      <path d="M10 11v5" />
+      <path d="M14 11v5" />
+    </svg>
+  );
+}
+
+export function CartIcon({ size = 20 }) {
+  return (
+    <svg {...iconProps} width={size} height={size}>
+      <circle cx="9" cy="19" r="1.5" />
+      <circle cx="17" cy="19" r="1.5" />
+      <path d="M3 5h2.5l2.2 10h10.5l2-7.5H6.2" />
+    </svg>
+  );
+}
