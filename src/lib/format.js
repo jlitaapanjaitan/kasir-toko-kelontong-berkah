@@ -33,3 +33,22 @@ export function parseStrictInteger(raw) {
   }
   return { ok: true, value: parsed };
 }
+
+const wibDateTimeFormatter = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
+/**
+ * Format timestamp ISO menjadi tanggal & jam WIB (Asia/Jakarta).
+ */
+export function formatWibDateTime(isoString) {
+  if (!isoString) return '-';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return '-';
+  return `${wibDateTimeFormatter.format(date)} WIB`;
+}

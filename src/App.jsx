@@ -2,14 +2,12 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import AppShell from './components/AppShell.jsx';
 import { RequireAdmin, RequireAuth } from './components/RouteGuards.jsx';
-import {
-  HistoryIcon,
-  ReportIcon,
-} from './components/Icons.jsx';
+import { ReportIcon } from './components/Icons.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
 import CashierPage from './pages/CashierPage.jsx';
+import HistoryPage from './pages/HistoryPage.jsx';
 
 export default function App() {
   return (
@@ -26,16 +24,7 @@ export default function App() {
           }
         >
           <Route path="/kasir" element={<CashierPage />} />
-          <Route
-            path="/riwayat"
-            element={
-              <PlaceholderPage
-                title="Riwayat"
-                description="Daftar seluruh transaksi toko urut terbaru di atas beserta detail item dan pembayaran."
-                icon={HistoryIcon}
-              />
-            }
-          />
+          <Route path="/riwayat" element={<HistoryPage />} />
           <Route
             path="/produk"
             element={
