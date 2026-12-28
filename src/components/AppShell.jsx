@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 import {
   BoxIcon,
   HistoryIcon,
@@ -15,13 +17,20 @@ const NAV_ITEMS = [
   { to: '/laporan', label: 'Laporan', icon: ReportIcon, roles: ['admin'] },
 ];
 
-export default function AppShell({ previewRole, onChangePreviewRole }) {
+export default function AppShell() {
   const navigate = useNavigate();
-  const visibleItems = NAV_ITEMS.filter((item) => item.roles.includes(previewRole));
-  const roleLabel = previewRole === 'admin' ? 'Admin' : 'Kasir';
+  const { profile, signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
 
-  function handleLogout() {
-    navigate('/login');
+  const role = profile?.role;
+  const visibleItems = NAV_ITEMS.filter((item) => item.roles.includes(role));
+  const roleLabel = role === 'admin' ? 'Admin' : 'Kasir';
+
+  async function handleLogout() {
+    setSigningOut(true);
+    await signOut();
+    setSigningOut(false);
+    navigate('/login', { replace: true });
   }
 
   return (
@@ -60,9 +69,10 @@ export default function AppShell({ previewRole, onChangePreviewRole }) {
           <div className="header-actions">
             <span
               className={`badge ${
-                previewRole === 'admin' ? 'badge-accent' : 'badge-neutral'
+                role === 'admin' ? 'badge-accent' : 'badge-neutral'
               }`}
               aria-label={`Peran aktif: ${roleLabel}`}
+              title={profile?.nama || roleLabel}
             >
               {roleLabel}
             </span>
@@ -70,43 +80,15 @@ export default function AppShell({ previewRole, onChangePreviewRole }) {
               type="button"
               className="btn btn-secondary logout-btn"
               onClick={handleLogout}
+              disabled={signingOut}
               aria-label="Keluar ke halaman login"
             >
               <LogoutIcon size={18} />
-              <span className="hide-mobile">Keluar</span>
+              <span className="hide-mobile">{signingOut ? 'Keluar...' : 'Keluar'}</span>
             </button>
           </div>
         </div>
       </header>
-
-      {/* PRATINJAU SEMENTARA: pemilih peran ini hanya untuk melihat menu Admin/Kasir
-          sebelum Auth Supabase terhubung, dan akan dihapus saat Auth aktif. */}
-      <div className="preview-banner" role="region" aria-label="Pengaturan pratinjau sementara">
-        <div className="preview-banner-inner">
-          <p className="preview-banner-text">
-            <strong>Pratinjau sementara:</strong> pilih tampilan peran untuk menguji navigasi
-            (belum terhubung Auth Supabase).
-          </p>
-          <div className="role-switch" role="group" aria-label="Pilih peran pratinjau">
-            <button
-              type="button"
-              className={`role-switch-btn${previewRole === 'admin' ? ' is-active' : ''}`}
-              aria-pressed={previewRole === 'admin'}
-              onClick={() => onChangePreviewRole('admin')}
-            >
-              Admin
-            </button>
-            <button
-              type="button"
-              className={`role-switch-btn${previewRole === 'kasir' ? ' is-active' : ''}`}
-              aria-pressed={previewRole === 'kasir'}
-              onClick={() => onChangePreviewRole('kasir')}
-            >
-              Kasir
-            </button>
-          </div>
-        </div>
-      </div>
 
       <main id="konten-utama" className="app-main" tabIndex={-1}>
         <Outlet />

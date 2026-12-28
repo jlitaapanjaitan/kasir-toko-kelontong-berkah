@@ -1,36 +1,52 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 import {
   AlertIcon,
-  ArrowRightIcon,
   EyeIcon,
   EyeOffIcon,
-  InfoIcon,
   StoreIcon,
 } from '../components/Icons.jsx';
+import { AuthLoadingScreen } from '../components/RouteGuards.jsx';
 
 export default function LoginPage() {
+  const navigate = useNavigate();
+  const { session, profile, loading, isConfigured, signIn } = useAuth();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [feedback, setFeedback] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  function handleSubmit(event) {
+  if (loading) {
+    return <AuthLoadingScreen />;
+  }
+
+  if (session && profile) {
+    return <Navigate to="/kasir" replace />;
+  }
+
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (!email.trim() || !password) {
-      setFeedback({
-        type: 'error',
-        message: 'Isi email dan kata sandi terlebih dahulu.',
-      });
+      setErrorMessage('Isi email dan kata sandi terlebih dahulu.');
       return;
     }
 
-    setFeedback({
-      type: 'info',
-      message:
-        'Halaman ini masih tampilan tahap pertama dan belum terhubung ke Supabase Auth.',
-    });
+    setSubmitting(true);
+    setErrorMessage('');
+
+    const { error } = await signIn(email, password);
+    setSubmitting(false);
+
+    if (error) {
+      setErrorMessage(error);
+      return;
+    }
+
+    navigate('/kasir', { replace: true });
   }
 
   return (
@@ -52,21 +68,25 @@ export default function LoginPage() {
         </div>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
-          {feedback && (
-            <div
-              className={`alert ${
-                feedback.type === 'error' ? 'alert-error' : 'alert-info'
-              }`}
-              role={feedback.type === 'error' ? 'alert' : 'status'}
-            >
+          {!isConfigured && (
+            <div className="alert alert-warning" role="alert">
               <span className="alert-icon">
-                {feedback.type === 'error' ? (
-                  <AlertIcon size={18} />
-                ) : (
-                  <InfoIcon size={18} />
-                )}
+                <AlertIcon size={18} />
               </span>
-              <span>{feedback.message}</span>
+              <span>
+                Konfigurasi Supabase belum terbaca. Pastikan <code>.env.local</code> berisi{' '}
+                <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_ANON_KEY</code>, lalu
+                muat ulang dev server.
+              </span>
+            </div>
+          )}
+
+          {errorMessage && (
+            <div className="alert alert-error" role="alert">
+              <span className="alert-icon">
+                <AlertIcon size={18} />
+              </span>
+              <span>{errorMessage}</span>
             </div>
           )}
 
@@ -83,6 +103,7 @@ export default function LoginPage() {
               placeholder="nama@tokoberkah.id"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              disabled={submitting}
             />
           </div>
 
@@ -100,37 +121,31 @@ export default function LoginPage() {
                 placeholder="Masukkan kata sandi"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
+                disabled={submitting}
               />
               <button
                 type="button"
                 className="input-action-btn"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                disabled={submitting}
               >
                 {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
               </button>
             </div>
           </div>
 
-          <button type="submit" className="btn btn-primary btn-block">
-            Masuk
+          <button
+            type="submit"
+            className="btn btn-primary btn-block"
+            disabled={submitting || !isConfigured}
+          >
+            {submitting ? 'Memproses...' : 'Masuk'}
           </button>
         </form>
-
-        {/* PRATINJAU SEMENTARA: dihapus saat Auth Supabase terhubung */}
-        <div className="login-preview-box">
-          <p className="login-preview-note">
-            Tahap pertama belum terhubung ke database. Gunakan tautan berikut untuk melihat
-            layout dan navigasi sementara.
-          </p>
-          <Link to="/kasir" className="login-preview-link">
-            <span>Pratinjau Layout</span>
-            <ArrowRightIcon size={16} />
-          </Link>
-        </div>
       </section>
 
-      <p className="login-footer">POS Toko Kelontong Berkah · Tampilan MVP Tahap 1</p>
+      <p className="login-footer">POS Toko Kelontong Berkah</p>
     </main>
   );
 }

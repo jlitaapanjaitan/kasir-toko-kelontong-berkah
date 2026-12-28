@@ -342,38 +342,39 @@ body {
   gap: var(--space-4);
 }
 
-.login-preview-box {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--divider);
+.auth-loading-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-}
-
-.login-preview-note {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-muted-white);
-  line-height: 1.45;
-}
-
-.login-preview-link {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: var(--tap-min);
-  padding: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
+  text-align: center;
+  gap: var(--space-4);
 }
 
-.login-preview-link:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.auth-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 3px solid var(--divider);
+  border-top-color: var(--accent);
+  animation: auth-spin 700ms linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-loading-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted-white);
+}
+
+.stack-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .login-footer {
@@ -453,66 +454,6 @@ body {
   min-height: var(--tap-min);
   padding: 0 var(--space-3);
   font-size: 14px;
-}
-
-/* Strip pratinjau peran sementara (akan dihapus saat Auth Supabase aktif) */
-.preview-banner {
-  background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--divider);
-}
-
-.preview-banner-inner {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: var(--space-2) var(--space-4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.preview-banner-text {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-muted-surface);
-}
-
-.preview-banner-text strong {
-  color: var(--text-primary);
-}
-
-.role-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
-}
-
-.role-switch-btn {
-  min-height: 36px;
-  padding: 0 var(--space-3);
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.role-switch-btn:hover {
-  color: var(--text-primary);
-}
-
-.role-switch-btn.is-active {
-  background-color: var(--accent);
-  color: var(--text-on-accent);
 }
 
 /* Konten utama */

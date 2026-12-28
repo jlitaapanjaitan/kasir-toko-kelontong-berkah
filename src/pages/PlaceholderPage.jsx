@@ -15,10 +15,10 @@ export default function PlaceholderPage({ title, description, icon: Icon }) {
         <div className="empty-state-icon">
           <Icon size={22} />
         </div>
-        <h2 className="empty-state-title">Halaman {title} belum dibuat</h2>
+        <h2 className="empty-state-title">Fitur {title} siap dibangun</h2>
         <p className="empty-state-text">
-          Tahap pertama hanya menyiapkan struktur proyek, navigasi responsif sesuai peran,
-          dan tampilan halaman login.
+          Autentikasi Supabase dan pembagian peran sudah terhubung. Konten halaman {title}
+          akan dibuat pada tahap berikutnya.
         </p>
       </div>
     </section>
@@ -43,8 +43,8 @@ export function RestrictedPage({ title }) {
         </div>
         <h2 className="empty-state-title">Peran Kasir tidak memiliki izin</h2>
         <p className="empty-state-text">
-          Di tahap berikutnya, pembatasan ini juga akan ditegakkan di server melalui
-          Supabase RLS dan fungsi database.
+          Pembatasan akses ini ditegakkan di tampilan aplikasi dan di server melalui
+          Supabase RLS serta fungsi database.
         </p>
         <Link to="/kasir" className="btn btn-primary">
           Kembali ke Kasir
