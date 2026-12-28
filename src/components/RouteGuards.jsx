@@ -45,7 +45,7 @@ export function RequireAuth({ children }) {
           </div>
 
           {profileError && (
-            <div className="alert alert-error" role="alert" style={{ marginBottom: '16px' }}>
+            <div className="alert alert-error alert-spaced" role="alert">
               <span className="alert-icon">
                 <AlertIcon size={18} />
               </span>

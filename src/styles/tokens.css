@@ -32,11 +32,17 @@
   /* Status semantik (terbatas) */
   --status-success-fg: #0a6646;
   --status-success-bg: #edfaf4;
+  --status-success-border: #15845d;
   --status-error-fg: #b51447;
   --status-error-bg: #fdf2f5;
   --status-error-border: #cf1953;
+  --status-error-solid: #cf1953;
   --status-warning-fg: #85551a;
   --status-warning-bg: #fdf6ec;
+  --status-warning-border: #9b6829; /* warning/500 ledgerline, kontras AA >= 3:1 */
+
+  /* Overlay dialog */
+  --bg-overlay: rgba(13, 37, 61, 0.48);
 
   /* Tipografi */
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -67,4 +73,6 @@
 
   /* Elevasi lembut tanpa glow */
   --shadow-card: 0 1px 2px rgba(13, 37, 61, 0.05), 0 4px 12px rgba(13, 37, 61, 0.04);
+  --shadow-modal: 0 20px 50px rgba(13, 37, 61, 0.22);
+  --shadow-bar: 0 -4px 16px rgba(13, 37, 61, 0.08);
 }
