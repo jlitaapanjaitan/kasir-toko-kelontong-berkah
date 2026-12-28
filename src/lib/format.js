@@ -52,3 +52,25 @@ export function formatWibDateTime(isoString) {
   if (Number.isNaN(date.getTime())) return '-';
   return `${wibDateTimeFormatter.format(date)} WIB`;
 }
+
+const wibLongDateFormatter = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+/**
+ * Format tanggal YYYY-MM-DD (atau timestamp ISO) menjadi tanggal panjang WIB.
+ * Contoh: "Senin, 28 Desember 2026"
+ */
+export function formatWibDate(value) {
+  if (!value) return '-';
+  const raw = String(value).trim();
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(raw)
+    ? new Date(`${raw}T12:00:00+07:00`)
+    : new Date(raw);
+  if (Number.isNaN(date.getTime())) return '-';
+  return wibLongDateFormatter.format(date);
+}

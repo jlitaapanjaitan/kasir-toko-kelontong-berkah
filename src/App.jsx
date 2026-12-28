@@ -2,12 +2,11 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import AppShell from './components/AppShell.jsx';
 import { RequireAdmin, RequireAuth } from './components/RouteGuards.jsx';
-import { ReportIcon } from './components/Icons.jsx';
 import LoginPage from './pages/LoginPage.jsx';
-import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
 import CashierPage from './pages/CashierPage.jsx';
 import HistoryPage from './pages/HistoryPage.jsx';
+import ReportPage from './pages/ReportPage.jsx';
 
 export default function App() {
   return (
@@ -37,11 +36,7 @@ export default function App() {
             path="/laporan"
             element={
               <RequireAdmin title="Laporan Hari Ini">
-                <PlaceholderPage
-                  title="Laporan Hari Ini"
-                  description="Ringkasan jumlah transaksi dan total omzet hari ini berdasarkan zona waktu WIB."
-                  icon={ReportIcon}
-                />
+                <ReportPage />
               </RequireAdmin>
             }
           />

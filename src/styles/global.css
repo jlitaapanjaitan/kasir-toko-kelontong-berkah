@@ -1713,6 +1713,92 @@ body {
   margin-bottom: var(--space-4);
 }
 
+/* =========================
+ * Halaman Laporan (/laporan)
+ * ========================= */
+.report-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.report-date-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-control);
+}
+
+.report-date-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted-surface);
+}
+
+.report-date-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.report-stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.report-stat-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted-surface);
+}
+
+.report-stat-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.report-stat-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted-surface);
+}
+
+.report-empty-note {
+  padding: var(--space-6) var(--space-5);
+}
+
+.report-error-state {
+  background-color: var(--status-error-bg);
+  border-color: var(--status-error-border);
+  border-style: solid;
+}
+
+.report-error-icon {
+  color: var(--status-error-fg);
+}
+
 /* Layar laptop (>= 1024px) */
 @media (min-width: 1024px) {
   .desktop-nav {
@@ -1809,6 +1895,14 @@ body {
 
   .pos-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-stat-value {
+    font-size: 36px;
   }
 }
 
